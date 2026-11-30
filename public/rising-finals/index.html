@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTVS — Leaderboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed 1920x1080 canvas, scaled to fit the window by script.js -->
+  <div class="stage" id="stage">
+
+    <!-- top bar -->
+    <header class="top-bar">
+      
+      <div class="meta-row">
+        <span class="pill" id="division">Rising Division</span>
+      </div>
+      
+    </header>
+
+
+    <!-- bracket: connector lines + match boxes injected by script.js -->
+    <main class="board" aria-label="Rising Finals bracket">
+      <svg class="connectors" viewBox="0 0 1920 1080" aria-hidden="true">
+        <path d="M601 296.5 H670.5 V498.5 H601 M670.5 397.5 H739"/>
+        <path d="M601 700.5 H670.5 V901.5 H601 M670.5 801 H739"/>
+        <path d="M1181 397.5 H1250.5 V801 H1181 M1250.5 605 H1319"/>
+        <path class="connector--dashed" d="M1250.5 811 V901.5 H1319"/>
+      </svg>
+      <div id="bracket" role="list"></div>
+    </main>
+
+    <div class="status" id="status" hidden></div>
+  </div>
+
+  <!-- settings panel (hidden by default, press "S" or click gear to open) -->
+  <button id="settingsBtn" class="settings-btn" title="Settings (S)" aria-label="Open settings">⚙</button>
+  <div id="settingsPanel" class="settings-panel" hidden>
+    <h2>Connection settings</h2>
+
+    <label>
+      Google Sheet URL or ID
+      <input id="cfgSheetId" type="text" placeholder="Paste the full Google Sheets link or just the ID">
+    </label>
+
+    <label>
+      Tab / sheet name
+      <input id="cfgSheetName" type="text" placeholder="Sheet1">
+    </label>
+
+    <label>
+      Pill text
+      <input id="cfgPillText" type="text" placeholder="Rising Division">
+    </label>
+
+    <label>
+      Refresh interval (seconds)
+      <input id="cfgRefresh" type="number" min="3" step="1" placeholder="15">
+    </label>
+
+    <div class="settings-actions">
+      <button id="cfgSave" class="btn btn--primary">Save &amp; reload</button>
+      <button id="cfgClose" class="btn">Close</button>
+    </div>
+
+    <p class="settings-hint">
+      The sheet must be shared as <strong>“Anyone with the link — Viewer”</strong>.
+      Four column blocks of four columns each, starting at column A: Quarter-finals (A–D),
+      Semi-finals (E–H), Third place (I–L), Final (M–P). Each block is laid out as:
+      Match name, Match ID, Players, Score. A match takes two rows (upper player, then lower player),
+      with its Match ID on the upper row.
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
