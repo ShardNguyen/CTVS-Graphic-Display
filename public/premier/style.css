@@ -46,6 +46,9 @@
   --font-size-stats: 54px;
   --font-size-rank: 54px;
   --font-size-column-header: 40px;
+
+  /* Padding for Name Smile fonts */
+  --padding-top-name-smile: 20px;
   
   /* Cell paddings */
   --cell-width: 1.6vw;
@@ -206,12 +209,14 @@ div[role="columnheader"] {
 .cell--rank{
   justify-content:center;
   font-size: var(--font-size-rank);
+  padding-top: var(--padding-top-name-smile);
   color: var(--white);
 }
 .cell--team{
   color: var(--blue-light);
   letter-spacing:.01em;
   font-size: var(--font-size-rank);
+  padding-top: var(--padding-top-name-smile);
 }
 .cell--wl{
   justify-content:center;
@@ -227,7 +232,7 @@ div[role="columnheader"] {
   color:var(--white);
 }
 
-.head-stat{ justify-content:center; }
+.head-stat{ justify-content:center; padding-top: var(--padding-top-name-smile);}
 .main-stat{ color: var(--blue-light); }
 
 /* status / loading / error */
