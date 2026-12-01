@@ -245,11 +245,6 @@ html,body{
   font-size:26px;
 }
 
-/* slot with no data in the sheet */
-.row--empty{
-  border-bottom-color: rgba(190,190,190,0);
-}
-
 /* status / loading / error */
 .status{
   position:absolute;

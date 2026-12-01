@@ -13,7 +13,8 @@
    ============================================================ */
 
 const STORAGE_KEY = 'ctvs-standings-config-rising';
-const ROWS_PER_GROUP = 6;   // every group table always shows this many rows
+const ROWS_PER_GROUP = 6;   // a group table shows at most this many rows
+const ROW_HEIGHT = 51;      // px, same as .row--data in style.css
 
 const DEFAULT_CONFIG = {
   sheetId: '',
@@ -233,25 +234,11 @@ function renderRows(containerId, teams){
   const container = document.getElementById(containerId);
   container.innerHTML = '';
 
-  // Always draw ROWS_PER_GROUP rows; slots without sheet data stay empty.
-  for(let i = 0; i < ROWS_PER_GROUP; i++){
-    const t = teams[i];
+  // One row per team in the sheet; no placeholder rows.
+  teams.slice(0, ROWS_PER_GROUP).forEach(t => {
     const row = document.createElement('div');
     row.className = 'row row--data';
     row.setAttribute('role', 'row');
-
-    if(!t){
-      row.classList.add('row--empty');
-      row.innerHTML = `
-        <div class="cell cell--team" role="cell"></div>
-        <div class="cell cell--wl" role="cell"></div>
-        <div class="cell cell--stat" role="cell"></div>
-        <div class="cell cell--stat" role="cell"></div>
-        <div class="cell cell--stat" role="cell"></div>
-      `;
-      container.appendChild(row);
-      continue;
-    }
 
     row.innerHTML = `
       <div class="cell cell--team" role="cell">
@@ -265,8 +252,21 @@ function renderRows(containerId, teams){
       <div class="cell cell--stat" role="cell">${show(t.gd)}</div>
     `;
     container.appendChild(row);
-  }
+  });
   fitTeamNames(container);
+}
+
+/** Give every table the same height: the one with the most rows keeps
+    ROW_HEIGHT, tables with fewer rows get taller rows. */
+function equalizeTables(containerIds){
+  const containers = containerIds.map(id => document.getElementById(id));
+  const height = Math.max(0, ...containers.map(c => c.children.length)) * ROW_HEIGHT;
+  containers.forEach(c => {
+    c.style.height = height + 'px';
+    Array.from(c.children).forEach(row => {
+      row.style.height = (height / c.children.length) + 'px';
+    });
+  });
 }
 
 function setStatus(msg, isError){
@@ -317,6 +317,7 @@ async function refresh(cfg){
       if(!teams || !teams.length) missing.push(g.label);
       renderRows(g.rows, teams || []);
     });
+    equalizeTables(slots.map(g => g.rows));
 
     setStatus(missing.length
       ? `No standings found for ${missing.join(' / ')} — check the Group name matches the sheet banner, and the tab name / gid.`
@@ -428,7 +429,7 @@ function initSettingsUI(cfg){
   window.addEventListener('resize', fitStage);
 
   applyCosmeticConfig(cfg);
-  GROUP_SLOTS.forEach(L => renderRows(`rows${L}`, []));   // grayed-out board until data arrives
+  GROUP_SLOTS.forEach(L => renderRows(`rows${L}`, []));   // headers only until data arrives
   initSettingsUI(cfg);
 
   if(extractSheetId(cfg.sheetId)){
