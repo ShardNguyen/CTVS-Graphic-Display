@@ -153,8 +153,8 @@ function extractSchedule(rows){
      contains "Rising"  -> Best-of-3                                  */
 function getMatchType(division){
   const d = (division || '').toLowerCase();
-  if(d.includes('premier')) return { key: 'premier', bestOf: 'Best-of-5' };
-  if(d.includes('rising'))  return { key: 'rising',  bestOf: 'Best-of-3' };
+  if(d.includes('premier')) return { key: 'premier', bestOf: 'BO5' };
+  if(d.includes('rising'))  return { key: 'rising',  bestOf: 'BO3' };
   return { key: 'premier', bestOf: '' };   // unknown division: default look, no format text
 }
 
