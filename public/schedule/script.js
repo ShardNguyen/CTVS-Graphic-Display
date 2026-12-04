@@ -195,7 +195,7 @@ function renderMatches(matches){
     if(m){
       box.innerHTML = `
         <div class="match-header">
-          <span class="match-id">MATCH ${escapeHTML(m.matchId)}</span>
+          <span class="match-id">${escapeHTML(type.bestOf)}</span>
           <span class="match-division">${escapeHTML(m.division)}</span>
           <span class="date">${escapeHTML(m.date)}</span>
         </div>
