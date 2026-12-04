@@ -98,9 +98,10 @@ function findColumns(rows){
     const player1Col  = find(['player 1', 'player1'], 0);
     const timeCol     = find(['time/sc', 'time / sc', 'time', 'time/score'], 0);
     const player2Col  = find(['player 2', 'player2'], 0);
+    const dateCol     = find(['date'], 0);
 
     if(divisionCol !== -1 && player1Col !== -1 && timeCol !== -1 && player2Col !== -1){
-      return { headerRowIdx: r, matchCol: idCol, divisionCol, player1Col, formatCol: timeCol, player2Col };
+      return { headerRowIdx: r, matchCol: idCol, divisionCol, player1Col, formatCol: timeCol, player2Col, dateCol };
     }
   }
 
@@ -120,7 +121,7 @@ function extractSchedule(rows){
   if(!cols){
     throw new Error('Could not find the header row (ID / DIVISION / PLAYER 1 / TIME/SC / PLAYER 2) in the sheet.');
   }
-  const { headerRowIdx, matchCol, divisionCol, player1Col, formatCol, player2Col } = cols;
+  const { headerRowIdx, matchCol, divisionCol, player1Col, formatCol, player2Col, dateCol } = cols;
 
   const matches = [];
   for(let r = headerRowIdx + 1; r < rows.length; r++){
@@ -131,9 +132,10 @@ function extractSchedule(rows){
     const player1   = (row[player1Col]  || '').trim();
     const format    = (row[formatCol]   || '').trim();
     const player2   = (row[player2Col]  || '').trim();
+    const date      = (row[dateCol]     || '').trim();
 
     if(matchId && division && player1 && format && player2){
-      matches.push({ matchId, division, player1, format, player2 });
+      matches.push({ matchId, division, player1, format, player2, date });
       if(matches.length >= MAX_BOXES) break;
     } else if(matches.length > 0 && !matchId && !division && !player1 && !format && !player2){
       break; // blank row after the data block
@@ -195,7 +197,7 @@ function renderMatches(matches){
         <div class="match-header">
           <span class="match-id">MATCH ${escapeHTML(m.matchId)}</span>
           <span class="match-division">${escapeHTML(m.division)}</span>
-          <span class="match-bestof">${escapeHTML(type.bestOf)}</span>
+          <span class="date">${escapeHTML(m.date)}</span>
         </div>
         <div class="match-body">
           <span class="player player--left">${formatPlayer(m.player1)}</span>
